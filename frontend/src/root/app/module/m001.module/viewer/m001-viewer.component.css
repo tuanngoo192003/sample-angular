@@ -1,0 +1,114 @@
+.board {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 48px 24px 72px;
+}
+
+.board h1 { color: var(--color-navy); margin-bottom: 8px; }
+
+.board__desc {
+  color: var(--color-text-muted);
+  font-size: 14px;
+  margin-bottom: 28px;
+  line-height: 1.5;
+}
+
+.form {
+  background: var(--color-bg-light);
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.form__row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form__row label { font-size: 13px; font-weight: 600; color: var(--color-navy); }
+
+.form__row input[type="text"],
+.form__row textarea {
+  border: 1px solid #d6dbec;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-family: inherit;
+  resize: vertical;
+}
+
+.form__row--checkbox label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.btn {
+  display: inline-block;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 15px;
+  align-self: flex-start;
+}
+
+.btn--accent {
+  background: var(--color-accent);
+  color: var(--color-navy);
+}
+
+.btn--accent:hover { background: var(--color-accent-dark); }
+.btn--accent:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.error {
+  color: #c0392b;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid #e6e9f4;
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(16, 26, 61, 0.05);
+}
+
+.card--important {
+  border-color: var(--color-accent);
+  background: #fffaf0;
+}
+
+.card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.card__name { font-weight: 700; color: var(--color-navy); }
+
+.card__badge {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-accent-dark);
+  background: #fff1d6;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.card__content { margin: 0 0 6px; font-size: 14px; color: #333d5c; line-height: 1.5; }
+
+.card__date { font-size: 12px; color: var(--color-text-muted); }

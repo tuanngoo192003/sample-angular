@@ -1,0 +1,19 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:oracle:thin:@localhost:1521/XEPDB1
+    username: sample_user
+    password: sample_pass
+    driver-class-name: oracle.jdbc.OracleDriver
+
+mybatis:
+  mapper-locations: classpath:jp/co/muratec/**/mapper/*.xml
+  type-handlers-package: jp.co.muratec.mybatis.type
+  configuration:
+    map-underscore-to-camel-case: true
+
+logging:
+  level:
+    jp.co.muratec: debug

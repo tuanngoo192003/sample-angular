@@ -1,0 +1,47 @@
+<section class="board">
+  <h1>Message Board (Demo)</h1>
+  <p class="board__desc">
+    Man hinh demo di qua day du luong: component &rarr; service (Angular)
+    &rarr; controller &rarr; service &rarr; mapper (Java/Spring Boot) &rarr; PL/SQL (Oracle).
+  </p>
+
+  <form class="form" (ngSubmit)="submit()">
+    <div class="form__row">
+      <label for="name">Ten</label>
+      <input id="name" name="name" type="text" [(ngModel)]="form.name" placeholder="Nhap ten cua ban" required>
+    </div>
+
+    <div class="form__row">
+      <label for="content">Noi dung</label>
+      <textarea id="content" name="content" [(ngModel)]="form.content" rows="3" placeholder="Nhap message" required></textarea>
+    </div>
+
+    <div class="form__row form__row--checkbox">
+      <label>
+        <input type="checkbox" name="important" [(ngModel)]="form.important">
+        Danh dau quan trong
+      </label>
+    </div>
+
+    <button type="submit" class="btn btn--accent" [disabled]="submitting">
+      {{ submitting ? 'Dang gui...' : 'Gui message' }}
+    </button>
+  </form>
+
+  <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+  <div class="list">
+    <p *ngIf="loading">Dang tai...</p>
+
+    <div class="card" *ngFor="let message of messages" [class.card--important]="message.important">
+      <div class="card__header">
+        <span class="card__name">{{ message.name }}</span>
+        <span class="card__badge" *ngIf="message.important">Quan trong</span>
+      </div>
+      <p class="card__content">{{ message.content }}</p>
+      <span class="card__date" *ngIf="message.createdAt">{{ message.createdAt }}</span>
+    </div>
+
+    <p *ngIf="!loading && messages.length === 0">Chua co message nao.</p>
+  </div>
+</section>

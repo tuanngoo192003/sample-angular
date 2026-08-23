@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="jp.co.muratec.m001.mapper.MessageMapper">
+
+    <resultMap id="MessageResultMap" type="jp.co.muratec.m001.domain.Message">
+        <id property="id" column="MESSAGE_ID"/>
+        <result property="name" column="USER_NAME"/>
+        <result property="content" column="CONTENT"/>
+        <result property="important" column="IMPORTANT_FLG" typeHandler="jp.co.muratec.mybatis.type.YnBooleanTypeHandler"/>
+        <result property="createdAt" column="CREATED_AT"/>
+    </resultMap>
+
+    <!-- Danh sach: SELECT thuong -->
+    <select id="selectAll" resultMap="MessageResultMap">
+        SELECT MESSAGE_ID, USER_NAME, CONTENT, IMPORTANT_FLG, CREATED_AT
+        FROM M001_MESSAGE
+        ORDER BY MESSAGE_ID DESC
+    </select>
+
+    <!-- Them moi: goi PL/SQL package M001_MESSAGE_PKG.INSERT_MESSAGE -->
+    <insert id="insert" statementType="CALLABLE" parameterType="jp.co.muratec.m001.domain.Message">
+        {call M001_MESSAGE_PKG.INSERT_MESSAGE(
+            #{name, mode=IN, jdbcType=VARCHAR},
+            #{content, mode=IN, jdbcType=VARCHAR},
+            #{important, mode=IN, jdbcType=CHAR, typeHandler=jp.co.muratec.mybatis.type.YnBooleanTypeHandler},
+            #{id, mode=OUT, jdbcType=NUMERIC}
+        )}
+    </insert>
+
+</mapper>

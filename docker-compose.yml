@@ -1,0 +1,23 @@
+services:
+  oracle-db:
+    image: gvenzl/oracle-xe:21-slim
+    container_name: sample-landing-page-oracle
+    environment:
+      ORACLE_PASSWORD: SysPassword1
+      APP_USER: sample_user
+      APP_USER_PASSWORD: sample_pass
+    ports:
+      - "1521:1521"
+    volumes:
+      - oracle-data:/opt/oracle/oradata
+      - ./backend/root/src/main/db:/opt/oracle/scripts/db:ro
+      - ./docker/oracle-init/00_run_db_scripts.sh:/container-entrypoint-initdb.d/00_run_db_scripts.sh:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 60s
+
+volumes:
+  oracle-data:

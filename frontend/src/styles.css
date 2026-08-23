@@ -1,0 +1,25 @@
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  color: #1f2a44;
+  background: #ffffff;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+a { text-decoration: none; color: inherit; }
+
+:root {
+  --color-navy: #101a3d;
+  --color-navy-light: #1c2a5e;
+  --color-accent: #ffb020;
+  --color-accent-dark: #e69a10;
+  --color-bg-light: #f5f7fb;
+  --color-text-muted: #5b6584;
+}

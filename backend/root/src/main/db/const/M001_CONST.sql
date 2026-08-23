@@ -1,0 +1,6 @@
+-- M001: constant package (sample)
+CREATE OR REPLACE PACKAGE M001_CONST AS
+    C_FLG_YES CONSTANT CHAR(1) := 'Y';
+    C_FLG_NO  CONSTANT CHAR(1) := 'N';
+END M001_CONST;
+/

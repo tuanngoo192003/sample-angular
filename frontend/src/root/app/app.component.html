@@ -1,0 +1,17 @@
+<header class="topbar">
+  <a class="topbar__brand" routerLink="/">
+    <span class="topbar__brand-mark">&#9670;</span> Sample<span class="topbar__brand-accent">App</span>
+  </a>
+  <nav class="topbar__nav">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Trang chu</a>
+    <a routerLink="/message-board" routerLinkActive="active">Message Board (Demo)</a>
+  </nav>
+</header>
+
+<main>
+  <router-outlet></router-outlet>
+</main>
+
+<footer class="footer">
+  <p>Sample project de hoc tech-stack: Angular &middot; Spring Boot &middot; MyBatis &middot; Oracle PL/SQL</p>
+</footer>
